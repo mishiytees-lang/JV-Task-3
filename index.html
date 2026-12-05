@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<title>JV Task 3.0</title>
+<style>
+:root{--ink:#152238;--muted:#718096;--navy:#101c35;--blue:#3867e8;--green:#12805c;--red:#c34c55;--bg:#f3f5f9;--line:#e7ebf1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.top{background:var(--navy);color:white;padding:22px 18px 25px;border-radius:0 0 24px 24px}.toprow{display:flex;align-items:center;justify-content:space-between}.brand{font-size:12px;letter-spacing:1.7px;color:#aebbd2;font-weight:800}.top h1{font-size:25px;margin:7px 0 3px}.top p{margin:0;color:#c1cbdb;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px 14px 24px}.page{display:none}.page.active{display:block}.section-title{font-size:18px;font-weight:800;margin:8px 2px 12px}.sub{color:var(--muted);font-size:12px;margin:-5px 2px 14px}
+.hero{background:linear-gradient(135deg,#17294c,#263f70);color:#fff;border-radius:19px;padding:18px;margin-top:-2px;box-shadow:0 8px 22px #10203b20}.hero small{color:#c8d5eb;font-size:12px}.hero .big{font-size:29px;font-weight:850;letter-spacing:-.6px;margin-top:6px;overflow-wrap:anywhere}.hero .hint{font-size:12px;color:#c8d5eb;margin-top:7px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.stat small{display:block;color:var(--muted);font-size:11px;line-height:1.35}.stat b{display:block;font-size:17px;margin-top:7px;overflow-wrap:anywhere}.green{color:var(--green)!important}.red{color:var(--red)!important}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;margin-top:13px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.panel h3{font-size:15px;margin:0;font-weight:800}
+.btn{border:0;border-radius:11px;background:var(--navy);color:#fff;padding:12px 14px;font-size:13px;font-weight:750;cursor:pointer}.btn.blue{background:var(--blue)}.btn.green{background:var(--green);color:white!important}.btn.red{background:var(--red);color:white!important}.btn.light{background:#edf1f7;color:#26364f}.btn.small{padding:8px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}
+label{display:block;font-size:12px;font-weight:700;color:#526176;margin:11px 0 5px}input,select,textarea{width:100%;border:1px solid #d9e0e9;border-radius:10px;padding:12px;background:#fff;color:var(--ink);font:inherit;font-size:14px}textarea{min-height:68px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.task{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}.tasktop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.taskname{font-weight:800;font-size:15px;line-height:1.35}.meta{font-size:11px;color:var(--muted);margin-top:4px}.tag{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;background:#edf2ff;color:#365ac4;white-space:nowrap}.taskstats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.mini{background:#f6f8fb;border-radius:10px;padding:9px}.mini small{display:block;color:var(--muted);font-size:10px}.mini b{display:block;font-size:13px;margin-top:4px;overflow-wrap:anywhere}.taskbuttons{display:flex;gap:7px;justify-content:flex-end;margin-top:11px}
+.rowitem{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.rowitem:last-child{border:0}.rowitem strong{font-size:13px}.rowitem small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.right{text-align:right;white-space:nowrap}.right b{font-size:13px}.linkbtn{border:0;background:none;color:var(--blue);font-size:12px;font-weight:750;padding:7px 0 0 9px}
+.empty{text-align:center;color:var(--muted);padding:24px 10px;font-size:13px}.mutednote{font-size:11px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formfoot{display:flex;gap:8px;margin-top:15px}.formfoot button{flex:1}
+.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:auto}.nav button{border:0;background:transparent;color:#7b8798;font-size:10px;font-weight:750;padding:5px 2px;display:flex;align-items:center;justify-content:center;gap:4px;flex-direction:column}.nav button.active{color:var(--blue)}.ico{font-size:19px;line-height:1}
+@media(min-width:650px){main{padding-top:22px}.stats{grid-template-columns:repeat(4,1fr)}.hero .big{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="toprow"><div class="brand">JV TASK MANAGEMENT</div><div style="font-size:11px;color:#c7d3e5">3.0</div></div><h1 id="topTitle">Dashboard</h1><p id="topDesc">Pantau nilai task dan aliran bayaran anda.</p></header>
+<main>
+<section id="page-dashboard" class="page active">
+ <div class="hero"><small>JUMLAH NILAI SEMUA TASK</small><div class="big" id="totalValue">RM0.00</div><div class="hint" id="taskCount">0 task direkodkan</div></div>
+ <div class="stats">
+  <div class="stat"><small>Bayaran diterima</small><b class="green" id="totalReceived">RM0.00</b></div>
+  <div class="stat"><small>Bayaran dibuat</small><b class="red" id="totalPaid">RM0.00</b></div>
+  <div class="stat"><small>Baki belum terima</small><b id="totalOutstanding">RM0.00</b></div>
+  <div class="stat"><small>Baki tunai bersih</small><b id="cashNet">RM0.00</b></div>
+ </div>
+ <div class="panel">
+  <div class="panelhead"><h3>Ringkasan mengikut tempoh</h3></div>
+  <div class="two"><div><label for="summaryPeriod">Tempoh</label><select id="summaryPeriod"><option value="all">Keseluruhan</option><option value="month">Bulan</option><option value="year">Tahun</option></select></div><div><label for="summaryDate">Tarikh rujukan</label><input id="summaryDate" type="date"></div></div>
+  <div class="stats" style="margin-top:9px">
+   <div class="stat"><small>Diterima dalam tempoh</small><b class="green" id="periodReceived">RM0.00</b></div>
+   <div class="stat"><small>Dibuat dalam tempoh</small><b class="red" id="periodPaid">RM0.00</b></div>
+  </div>
+  <p class="mutednote">Baki belum terima = nilai task − bayaran diterima. Baki tunai bersih = bayaran diterima − bayaran dibuat.</p>
+ </div>
+ <div class="panel"><div class="panelhead"><h3>Task terkini</h3><button class="btn small light" data-go="tasks">Lihat semua</button></div><div id="recentTasks"></div></div>
+ <div class="actions" style="margin-top:13px"><button class="btn blue" id="quickTask">＋ Tambah Task</button><button class="btn green" id="quickIncome">＋ Terima Bayaran</button><button class="btn red" id="quickExpense">＋ Buat Bayaran</button></div>
+</section>
+
+<section id="page-tasks" class="page">
+ <div class="panelhead"><div><div class="section-title">Senarai Task</div><div class="sub">Setiap task mempunyai rekod kewangan sendiri.</div></div><button class="btn blue" id="addTask">＋ Task</button></div>
+ <label for="taskSearch">Cari task / klien</label><input id="taskSearch" placeholder="Taip nama task atau klien">
+ <div id="taskList"></div>
+</section>
+
+<section id="page-payments" class="page">
+ <div class="panelhead"><div><div class="section-title">Rekod Bayaran</div><div class="sub">Semua transaksi diterima dan dibuat.</div></div></div>
+ <div class="actions"><button class="btn green" id="addIncome">＋ Diterima</button><button class="btn red" id="addExpense">＋ Dibuat</button></div>
+ <div class="filters" style="margin-top:12px"><div><label for="filterType">Jenis</label><select id="filterType"><option value="all">Semua</option><option value="income">Diterima</option><option value="expense">Dibuat</option></select></div><div><label for="filterMonth">Bulan</label><input id="filterMonth" type="month"></div></div>
+ <label for="paymentSearch">Carian bayaran</label><input id="paymentSearch" placeholder="Cari keterangan atau nama task">
+ <div class="panel" style="margin-top:12px"><div id="entries"></div></div>
+</section>
+
+<section id="page-documents" class="page">
+ <div class="panelhead"><div><div class="section-title">Dokumen</div><div class="sub">PO · PV · Quotation · Invoice · Receipt · DO</div></div><button class="btn blue" id="addDocument">＋ Dokumen</button></div>
+ <div class="filters"><div><label for="docFilter">Jenis dokumen</label><select id="docFilter"><option value="all">Semua</option><option value="PO">PO</option><option value="PV">PV</option><option value="QT">Quotation</option><option value="INV">Invoice</option><option value="RCP">Receipt</option><option value="DO">Delivery Order</option></select></div><div><label for="docSearch">Carian</label><input id="docSearch" placeholder="No. dokumen / pelanggan"></div></div>
+ <div id="documentList"></div>
+</section>
+<section id="documentFormPanel" class="panel hidden">
+ <div class="panelhead"><h3 id="documentFormTitle">Dokumen Baharu</h3><button class="btn small light" id="closeDocument">Tutup</button></div>
+ <form id="documentForm"><input type="hidden" id="docId">
+  <div class="two"><div><label for="docType">Jenis dokumen</label><select id="docType"><option value="PO">Purchase Order (PO)</option><option value="PV">Payment Voucher (PV)</option><option value="QT">Quotation</option><option value="INV">Invoice</option><option value="RCP">Receipt</option><option value="DO">Delivery Order (DO)</option></select></div><div><label for="docTask">Pautkan task</label><select id="docTask"><option value="">Tiada task</option></select></div></div>
+  <div class="two"><div><label for="docDate">Tarikh</label><input id="docDate" type="date" required></div><div><label for="docDue">Tarikh akhir / sah sehingga</label><input id="docDue" type="date"></div></div>
+  <label for="docParty">Nama pelanggan / pembekal / penerima</label><input id="docParty" maxlength="140" placeholder="Nama pihak berkaitan" required>
+  <label for="docAddress">Alamat</label><textarea id="docAddress" placeholder="Alamat pihak berkaitan"></textarea>
+  <label for="docDesc">Butiran barang / kerja / tujuan bayaran</label><textarea id="docDesc" required placeholder="Nyatakan butiran dengan jelas"></textarea>
+  <div class="two"><div><label for="docQty">Kuantiti</label><input id="docQty" type="number" min="0" step="0.01" value="1" inputmode="decimal"></div><div><label for="docRate">Harga seunit (RM)</label><input id="docRate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+  <div class="two"><div><label for="docAmount">Jumlah (RM)</label><input id="docAmount" type="number" min="0" step="0.01" inputmode="decimal" required></div><div><label for="docMethod">Kaedah bayaran / penghantaran</label><input id="docMethod" placeholder="Tunai / bank / penghantaran"></div></div>
+  <label for="docNote">Terma / nota tambahan</label><textarea id="docNote" placeholder="Terma pembayaran, nota penghantaran atau catatan"></textarea>
+  <p class="mutednote">Nombor dokumen dijana automatik. Dokumen yang telah dikeluarkan tidak patut dipadam; rekodkan pembatalan melalui nota dan simpan salinannya.</p>
+  <div class="formfoot"><button type="button" class="btn light" id="cancelDocument">Batal</button><button class="btn blue" type="submit">Simpan Dokumen</button></div>
+ </form>
+</section>
+<section id="page-backup" class="page">
+ <div class="section-title">Backup & Tetapan</div><div class="sub">Lindungi rekod anda dan urus salinan data.</div>
+ <div class="panel"><h3>Backup data</h3><p class="mutednote">Simpan satu salinan JSON di telefon atau komputer. Buat backup secara berkala, terutama sebelum menukar peranti atau mengemas kini aplikasi.</p><div class="actions"><button class="btn blue" id="exportJson">Muat turun backup</button><button class="btn light" id="importBtn">Restore backup</button><input type="file" id="importFile" accept="application/json,.json" class="hidden"></div></div>
+ <div class="panel"><h3>Profil syarikat / perniagaan</h3><p class="mutednote">Tiada nama syarikat ditetapkan. Isi atau ubah maklumat ini bila-bila masa; maklumat akan digunakan pada dokumen.</p>
+ <label for="companyName">Nama syarikat</label><input id="companyName" placeholder="Isi kemudian">
+ <label for="companyAddress">Alamat</label><textarea id="companyAddress" placeholder="Alamat perniagaan"></textarea>
+ <div class="two"><div><label for="companyPhone">Telefon</label><input id="companyPhone" placeholder="No. telefon"></div><div><label for="companyEmail">E-mel</label><input id="companyEmail" placeholder="E-mel"></div></div>
+ <div class="two"><div><label for="companyReg">No. pendaftaran</label><input id="companyReg" placeholder="No. SSM / pendaftaran"></div><div><label for="companyBank">Bank / akaun</label><input id="companyBank" placeholder="Maklumat bank"></div></div>
+ <label for="companyExtra">Maklumat tambahan / tandatangan</label><textarea id="companyExtra" placeholder="Nama penandatangan, jawatan, nota"></textarea>
+ <button class="btn blue" id="saveCompany" type="button">Simpan Profil</button></div>
+ <div class="panel"><h3>Eksport laporan</h3><p class="mutednote">Eksport semua rekod bayaran dalam format CSV untuk dibuka menggunakan Excel atau aplikasi spreadsheet.</p><button class="btn light" id="exportCsv">Eksport CSV</button></div>
+ <div class="panel"><h3>Nota pengiraan</h3><p class="mutednote">Baki belum terima dikira daripada nilai task ditolak bayaran diterima yang dipautkan kepada task. Bayaran dibuat tidak mengurangkan baki belum terima. Baki tunai pula ialah jumlah diterima ditolak jumlah dibuat.</p></div>
+ <p class="mutednote" style="padding:10px 3px">Data disimpan pada browser/peranti ini sahaja. Jika browser dipadam atau data laman dibersihkan, rekod boleh hilang. Pastikan backup disimpan di tempat lain.</p>
+</section>
+
+<section id="taskFormPanel" class="panel hidden">
+ <div class="panelhead"><h3 id="taskFormTitle">Tambah Task</h3><button class="btn small light" id="closeTask">Tutup</button></div>
+ <form id="taskForm"><input type="hidden" id="taskId">
+  <label for="taskName">Nama / keterangan task</label><input id="taskName" maxlength="120" placeholder="Contoh: Projek ubah suai pejabat" required>
+  <div class="two"><div><label for="taskValue">Nilai task (RM)</label><input id="taskValue" type="number" min="0" step="0.01" inputmode="decimal" required></div><div><label for="taskDate">Tarikh task</label><input id="taskDate" type="date" required></div></div>
+  <label for="taskClient">Klien / pelanggan (pilihan)</label><input id="taskClient" maxlength="100" placeholder="Nama pelanggan atau syarikat">
+  <label for="taskNote">Nota (pilihan)</label><textarea id="taskNote" maxlength="400" placeholder="Maklumat tambahan"></textarea>
+  <div class="formfoot"><button type="button" class="btn light" id="cancelTask">Batal</button><button class="btn blue" type="submit">Simpan Task</button></div>
+ </form>
+</section>
+
+<section id="txFormPanel" class="panel hidden">
+ <div class="panelhead"><h3 id="txFormTitle">Tambah Bayaran</h3><button class="btn small light" id="closeTx">Tutup</button></div>
+ <form id="txForm"><input type="hidden" id="txId"><input type="hidden" id="txType">
+  <label for="txTask">Pautkan kepada task</label><select id="txTask" required><option value="">Pilih task</option></select>
+  <div class="two"><div><label for="txDate">Tarikh bayaran</label><input id="txDate" type="date" required></div><div><label for="txAmount">Jumlah (RM)</label><input id="txAmount" type="number" min="0.01" step="0.01" inputmode="decimal" required></div></div>
+  <label for="txDesc">Keterangan bayaran</label><input id="txDesc" maxlength="120" placeholder="Contoh: Deposit, progress 1, bahan" required>
+  <label for="txNote">Nota (pilihan)</label><textarea id="txNote" maxlength="300"></textarea>
+  <div class="formfoot"><button type="button" class="btn light" id="cancelTx">Batal</button><button class="btn blue" type="submit">Simpan Bayaran</button></div>
+ </form>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+ <button data-page="tasks"><span class="ico">▤</span>Task</button>
+ <button data-page="payments"><span class="ico">⇄</span>Bayaran</button>
+ <button data-page="documents"><span class="ico">▧</span>Dokumen</button>
+ <button data-page="backup"><span class="ico">⚙</span>Backup</button>
+</nav>
+<script>
+const STORE='jvTask3_data_v1',OLD_KEYS={records:'jvTask_transactions_v1',tasks:'jvTask_tasks_v1'};
+const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10),money=n=>'RM'+Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tasks=[],records=[],documents=[],company={};
+function persist(){localStorage.setItem(STORE,JSON.stringify({tasks,records,documents,company}))}
+function load(){
+ try{let d=JSON.parse(localStorage.getItem(STORE)||'null');if(d&&Array.isArray(d.tasks)&&Array.isArray(d.records)){tasks=d.tasks;records=d.records;documents=Array.isArray(d.documents)?d.documents:[];company=d.company||{};return}}catch(e){}
+ // One-time carry-forward of data visible in the currently installed JV Task 3.0.
+ // This copies the existing dataset into isolated JV Task 3 storage without deleting the source.
+ try{tasks=JSON.parse(localStorage.getItem(OLD_KEYS.tasks)||'[]');if(!Array.isArray(tasks))tasks=[]}catch(e){tasks=[]}
+ try{records=JSON.parse(localStorage.getItem(OLD_KEYS.records)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
+ tasks=tasks.map(t=>({...t,category:undefined}));documents=[];company={};
+ persist();
+}
+const byId=id=>tasks.find(t=>t.id===id),sumTask=t=>{let rs=records.filter(r=>r.taskId===t.id),received=rs.filter(r=>r.type==='income').reduce((a,r)=>a+Number(r.amount),0),paid=rs.filter(r=>r.type==='expense').reduce((a,r)=>a+Number(r.amount),0);return{received,paid,outstanding:Number(t.value)-received,net:received-paid}};
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));let labels={dashboard:['Dashboard','Pantau nilai task dan aliran bayaran anda.'],tasks:['Senarai Task','Lihat nilai, bayaran dan baki setiap task.'],payments:['Rekod Bayaran','Urus semua bayaran diterima dan dibuat.'],documents:['Dokumen','Urus PO, PV, Quotation, Invoice, Receipt dan DO.'],backup:['Backup & Tetapan','Simpan dan pulihkan rekod anda.']};$('topTitle').textContent=labels[name][0];$('topDesc').textContent=labels[name][1];$('taskFormPanel').classList.add('hidden');$('txFormPanel').classList.add('hidden');$('documentFormPanel').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});render()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));
+function refreshTaskSelect(){let s=$('txTask');s.innerHTML='<option value="">Pilih task</option>'+tasks.map(t=>`<option value="${esc(t.id)}">${esc(t.name)} — ${money(t.value)}</option>`).join('')}
+function taskCard(t){let s=sumTask(t);return `<div class="task"><div class="tasktop"><div><div class="taskname">${esc(t.name)}</div><div class="meta">${esc(t.client||'Tiada klien')} · ${t.date||''}</div></div><span class="tag">${money(t.value)}</span></div><div class="taskstats"><div class="mini"><small>Bayaran diterima</small><b class="green">${money(s.received)}</b></div><div class="mini"><small>Bayaran dibuat</small><b class="red">${money(s.paid)}</b></div><div class="mini"><small>Baki belum terima</small><b class="${s.outstanding>0?'red':'green'}">${money(s.outstanding)}</b></div><div class="mini"><small>Baki tunai task</small><b class="${s.net>=0?'green':'red'}">${money(s.net)}</b></div></div><div class="taskbuttons"><button class="btn small light" data-edit-task="${esc(t.id)}">Edit</button><button class="btn small light" data-add-in="${esc(t.id)}">＋ Terima</button><button class="btn small light" data-add-out="${esc(t.id)}">＋ Bayar</button></div></div>`}
+function render(){
+ refreshTaskSelect();
+ let value=tasks.reduce((a,t)=>a+Number(t.value),0),received=records.filter(r=>r.type==='income').reduce((a,r)=>a+Number(r.amount),0),paid=records.filter(r=>r.type==='expense').reduce((a,r)=>a+Number(r.amount),0),linkedReceived=records.filter(r=>r.type==='income'&&byId(r.taskId)).reduce((a,r)=>a+Number(r.amount),0),out=value-linkedReceived,net=received-paid;
+ $('totalValue').textContent=money(value);$('totalReceived').textContent=money(received);$('totalPaid').textContent=money(paid);$('totalOutstanding').textContent=money(out);$('cashNet').textContent=money(net);$('cashNet').className=net>=0?'green':'red';$('taskCount').textContent=tasks.length+' task direkodkan';
+ let ref=$('summaryDate').value||today(),period=$('summaryPeriod').value,[y,m]=ref.split('-'),match=r=>period==='all'||(period==='year'?r.date.startsWith(y):r.date.startsWith(y+'-'+m)),pr=records.filter(r=>r.type==='income'&&match(r)).reduce((a,r)=>a+Number(r.amount),0),pp=records.filter(r=>r.type==='expense'&&match(r)).reduce((a,r)=>a+Number(r.amount),0);
+ $('periodReceived').textContent=money(pr);$('periodPaid').textContent=money(pp);
+ let sorted=[...tasks].sort((a,b)=>(b.date||'').localeCompare(a.date||''));$('recentTasks').innerHTML=sorted.slice(0,3).map(taskCard).join('')||'<div class="empty">Belum ada task direkodkan.</div>';
+ let q=$('taskSearch').value.toLowerCase().trim(),shown=sorted.filter(t=>[t.name,t.client,t.note].join(' ').toLowerCase().includes(q));$('taskList').innerHTML=shown.map(taskCard).join('')||'<div class="empty">Tiada task ditemui. Tekan + Task untuk mula.</div>';
+ let typ=$('filterType').value,month=$('filterMonth').value,search=$('paymentSearch').value.toLowerCase().trim(),list=records.filter(r=>(typ==='all'||r.type===typ)&&(!month||r.date.startsWith(month))&&(!search||[r.desc,r.note,byId(r.taskId)?.name].join(' ').toLowerCase().includes(search))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0));
+ renderDocs();$('entries').innerHTML=list.map(r=>{let t=byId(r.taskId);return `<div class="rowitem"><div><strong>${esc(r.desc)}</strong><small>${r.date} · ${esc(t?.name||'Task tidak ditemui')}</small>${r.note?`<small>${esc(r.note)}</small>`:''}<button class="linkbtn" data-edit-tx="${esc(r.id)}">Edit</button><button class="linkbtn" data-del-tx="${esc(r.id)}">Padam</button></div><div class="right"><b class="${r.type==='income'?'green':'red'}">${r.type==='income'?'+':'−'}${money(r.amount)}</b><small>${r.type==='income'?'Diterima':'Dibuat'}</small></div></div>`}).join('')||'<div class="empty">Belum ada rekod bayaran.</div>';
+}
+const docNames={PO:'Purchase Order',PV:'Payment Voucher',QT:'Quotation',INV:'Invoice',RCP:'Receipt',DO:'Delivery Order'};
+function nextDocNo(type,date){let year=(date||today()).slice(0,4),n=documents.filter(d=>d.type===type&&(d.number||'').startsWith(type+'-'+year+'-')).length+1;return type+'-'+year+'-'+String(n).padStart(4,'0')}
+function fillDocTask(){ $('docTask').innerHTML='<option value="">Tiada task</option>'+tasks.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('') }
+function renderDocs(){let f=$('docFilter')?.value||'all',q=($('docSearch')?.value||'').toLowerCase().trim(),arr=documents.filter(d=>(f==='all'||d.type===f)&&(!q||[d.number,d.party,d.desc,byId(d.taskId)?.name].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));$('documentList').innerHTML=arr.map(d=>`<div class="task"><div class="tasktop"><div><div class="taskname">${esc(d.number)} · ${esc(docNames[d.type]||d.type)}</div><div class="meta">${esc(d.party)} · ${d.date||''}</div></div><span class="tag">${money(d.amount)}</span></div><div class="meta">${esc(byId(d.taskId)?.name||'Tiada task')} · ${esc(d.desc||'')}</div><div class="taskbuttons"><button class="btn small light" data-print-doc="${esc(d.id)}">Cetak / PDF</button><button class="btn small light" data-edit-doc="${esc(d.id)}">Edit</button></div></div>`).join('')||'<div class="empty">Belum ada dokumen. Tekan + Dokumen untuk mula.</div>'}
+function openDocument(d=null){fillDocTask();$('documentFormPanel').classList.remove('hidden');$('documentFormTitle').textContent=d?'Kemaskini Dokumen':'Dokumen Baharu';$('docId').value=d?.id||'';$('docType').value=d?.type||'QT';$('docTask').value=d?.taskId||'';$('docDate').value=d?.date||today();$('docDue').value=d?.due||'';$('docParty').value=d?.party||'';$('docAddress').value=d?.address||'';$('docDesc').value=d?.desc||'';$('docQty').value=d?.qty??1;$('docRate').value=d?.rate??'';$('docAmount').value=d?.amount??'';$('docMethod').value=d?.method||'';$('docNote').value=d?.note||'';$('documentFormPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeDocument(){$('documentFormPanel').classList.add('hidden');$('documentForm').reset()}
+function printDocument(d){let c=company||{},t=byId(d.taskId),html=`<!doctype html><html lang="ms"><head><meta charset="utf-8"><title>${esc(d.number)}</title><style>body{font:14px Arial,sans-serif;color:#172033;margin:36px}h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin:0 0 22px;color:#46556b}.head{display:flex;justify-content:space-between;border-bottom:2px solid #172033;padding-bottom:18px}.muted{color:#667085;font-size:12px;line-height:1.6}.grid{display:flex;justify-content:space-between;margin:28px 0}.box{width:48%;line-height:1.6}table{width:100%;border-collapse:collapse;margin-top:24px}th,td{border:1px solid #d8dee8;padding:12px;text-align:left}th{background:#f1f4f8}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:20px}.foot{margin-top:60px;display:flex;justify-content:space-between}.sign{width:42%;border-top:1px solid #777;padding-top:8px;font-size:12px}@media print{button{display:none}}</style></head><body><div class="head"><div><h1>${esc(c.name||'')}</h1><div class="muted">${esc(c.address||'')}<br>${esc(c.phone||'')} ${esc(c.email||'')}<br>${esc(c.reg||'')}<br>${esc(c.bank||'')}</div></div><div style="text-align:right"><h1>${esc(docNames[d.type]||d.type).toUpperCase()}</h1><b>${esc(d.number)}</b><div class="muted">Tarikh: ${esc(d.date)}<br>${d.due?'Sah sehingga / Tarikh akhir: '+esc(d.due):''}</div></div></div><div class="grid"><div class="box"><b>Kepada / Pihak berkaitan</b><br>${esc(d.party)}<br>${esc(d.address||'')}</div><div class="box"><b>Rujukan Task</b><br>${esc(t?.name||'—')}<br>${esc(d.method||'')}</div></div><table><thead><tr><th>Butiran</th><th>Kuantiti</th><th>Harga seunit</th><th>Jumlah (RM)</th></tr></thead><tbody><tr><td>${esc(d.desc)}</td><td>${esc(d.qty??1)}</td><td>${money(d.rate||d.amount)}</td><td>${money(d.amount)}</td></tr></tbody></table><div class="total">Jumlah: ${money(d.amount)}</div><p class="muted">${esc(d.note||'')}</p><div class="foot"><div class="sign">Disediakan oleh<br>${esc(c.extra||'')}</div><div class="sign">Pengesahan / Tandatangan penerima</div></div><script>window.onload=()=>window.print()<\/script></body></html>`;let w=window.open('','_blank');if(!w){alert('Benarkan pop-up untuk cetak atau simpan PDF.');return}w.document.open();w.document.write(html);w.document.close()}
+$('addDocument').onclick=()=>openDocument();$('closeDocument').onclick=$('cancelDocument').onclick=closeDocument;
+$('documentForm').onsubmit=e=>{e.preventDefault();let id=$('docId').value,type=$('docType').value,date=$('docDate').value,old=documents.find(x=>x.id===id),d={id:id||'doc-'+Date.now(),type,number:(old&&old.type===type)?old.number:nextDocNo(type,date),taskId:$('docTask').value,date,due:$('docDue').value,party:$('docParty').value.trim(),address:$('docAddress').value.trim(),desc:$('docDesc').value.trim(),qty:Number($('docQty').value||1),rate:Number($('docRate').value||0),amount:Number($('docAmount').value),method:$('docMethod').value.trim(),note:$('docNote').value.trim(),createdAt:old?.createdAt||Date.now()};if(!d.party||!d.desc||!d.date||!(d.amount>=0))return alert('Lengkapkan pihak berkaitan, tarikh, butiran dan jumlah.');if(old){let i=documents.findIndex(x=>x.id===id);documents[i]=d}else documents.push(d);persist();closeDocument();renderDocs();showPage('documents')};
+$('docQty').oninput=$('docRate').oninput=()=>{let q=Number($('docQty').value||0),r=Number($('docRate').value||0);$('docAmount').value=(q*r).toFixed(2)};
+$('saveCompany').onclick=()=>{company={name:$('companyName').value.trim(),address:$('companyAddress').value.trim(),phone:$('companyPhone').value.trim(),email:$('companyEmail').value.trim(),reg:$('companyReg').value.trim(),bank:$('companyBank').value.trim(),extra:$('companyExtra').value.trim()};persist();alert('Profil perniagaan disimpan.')};
+function loadCompany(){for(let [id,key] of [['companyName','name'],['companyAddress','address'],['companyPhone','phone'],['companyEmail','email'],['companyReg','reg'],['companyBank','bank'],['companyExtra','extra']])$(id).value=company[key]||''}
+function openTask(t=null){$('taskFormPanel').classList.remove('hidden');$('taskFormTitle').textContent=t?'Kemaskini Task':'Tambah Task';$('taskId').value=t?.id||'';$('taskName').value=t?.name||'';$('taskValue').value=t?.value??'';$('taskDate').value=t?.date||today();$('taskClient').value=t?.client||'';$('taskNote').value=t?.note||'';$('taskFormPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeTask(){$('taskFormPanel').classList.add('hidden');$('taskForm').reset()}
+function openTx(type,r=null,taskId=''){if(!tasks.length)return alert('Tambah task dahulu sebelum merekod bayaran.');refreshTaskSelect();$('txFormPanel').classList.remove('hidden');$('txFormTitle').textContent=r?'Kemaskini Bayaran':type==='income'?'Rekod Bayaran Diterima':'Rekod Bayaran Dibuat';$('txId').value=r?.id||'';$('txType').value=r?.type||type;$('txTask').value=r?.taskId||taskId;$('txDate').value=r?.date||today();$('txAmount').value=r?.amount??'';$('txDesc').value=r?.desc||'';$('txNote').value=r?.note||'';$('txFormPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeTx(){$('txFormPanel').classList.add('hidden');$('txForm').reset()}
+$('addTask').onclick=$('quickTask').onclick=()=>{showPage('tasks');openTask()};$('cancelTask').onclick=$('closeTask').onclick=closeTask;
+$('taskForm').onsubmit=e=>{e.preventDefault();let id=$('taskId').value,t={id:id||'task-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:$('taskName').value.trim(),value:Number($('taskValue').value),date:$('taskDate').value,client:$('taskClient').value.trim(),note:$('taskNote').value.trim(),createdAt:Date.now()};if(!t.name||!t.date||!(t.value>=0))return alert('Semak nama, tarikh dan nilai task.');if(id){let i=tasks.findIndex(x=>x.id===id);if(i>=0)tasks[i]=t}else tasks.push(t);persist();closeTask();render();showPage('tasks')};
+$('addIncome').onclick=$('quickIncome').onclick=()=>{showPage('payments');openTx('income')};$('addExpense').onclick=$('quickExpense').onclick=()=>{showPage('payments');openTx('expense')};$('cancelTx').onclick=$('closeTx').onclick=closeTx;
+$('txForm').onsubmit=e=>{e.preventDefault();let id=$('txId').value,r={id:id||'pay-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),type:$('txType').value,taskId:$('txTask').value,date:$('txDate').value,amount:Number($('txAmount').value),desc:$('txDesc').value.trim(),note:$('txNote').value.trim(),createdAt:Date.now()};if(!r.taskId||!r.date||!(r.amount>0)||!r.desc)return alert('Lengkapkan task, tarikh, keterangan dan jumlah.');if(id){let i=records.findIndex(x=>x.id===id);if(i>=0){r.createdAt=records[i].createdAt;records[i]=r}}else records.push(r);persist();closeTx();render();showPage('payments')};
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let edit=b.dataset.editTask,addIn=b.dataset.addIn,addOut=b.dataset.addOut,editTx=b.dataset.editTx,delTx=b.dataset.delTx;if(edit){let t=byId(edit);if(t)openTask(t)}if(addIn)openTx('income',null,addIn);if(addOut)openTx('expense',null,addOut);if(editTx){let r=records.find(x=>x.id===editTx);if(r)openTx(r.type,r)}let editDoc=b.dataset.editDoc,printDoc=b.dataset.printDoc;if(editDoc){let d=documents.find(x=>x.id===editDoc);if(d)openDocument(d)}if(printDoc){let d=documents.find(x=>x.id===printDoc);if(d)printDocument(d)}if(delTx&&confirm('Padam rekod bayaran ini?')){records=records.filter(r=>r.id!==delTx);persist();render()}});
+['summaryPeriod','summaryDate','taskSearch','filterType','filterMonth','paymentSearch','docFilter','docSearch'].forEach(id=>$(id).addEventListener('input',render));
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+$('exportJson').onclick=()=>download('JV_Task_3_Backup_'+today()+'.json',JSON.stringify({app:'JV Task 3.0',version:4,tasks,records,documents,company},null,2),'application/json');
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.tasks)||!Array.isArray(d.records))throw Error();if(!confirm('Restore akan menggantikan semua data JV Task 3.0 semasa. Teruskan?'))return;tasks=d.tasks;records=d.records;documents=Array.isArray(d.documents)?d.documents:[];company=d.company||{};persist();loadCompany();render();alert('Backup berjaya dipulihkan.')}catch(err){alert('Fail backup tidak sah.')}e.target.value=''};
+$('exportCsv').onclick=()=>{let rows=[['Tarikh','Jenis','Task','Klien','Keterangan','Jumlah RM','Nota'],...records.map(r=>[r.date,r.type==='income'?'Diterima':'Dibuat',byId(r.taskId)?.name||'',byId(r.taskId)?.client||'',r.desc,r.amount,r.note])],csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('JV_Task_3_Bayaran_'+today()+'.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
+$('summaryDate').value=today();load();loadCompany();render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
